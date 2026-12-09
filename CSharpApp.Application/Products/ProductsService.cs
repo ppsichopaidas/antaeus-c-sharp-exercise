@@ -20,7 +20,7 @@ public class ProductsService : IProductsService
         var response = await _httpClient.GetAsync(_restApiSettings.Products);
         response.EnsureSuccessStatusCode();
         var content = await response.Content.ReadAsStringAsync();
-        var res = JsonSerializer.Deserialize<List<Product>>(content);
+        var res = JsonSerializer.Deserialize<ProductsResponse>(content)?.Products ?? [];
         foreach (var _ in res)
         {
             _logger.LogInformation($"Fetched : {res.Count} number of products");

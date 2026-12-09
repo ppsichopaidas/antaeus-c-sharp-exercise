@@ -4,7 +4,7 @@ An application for C# (.net) knowledge assessment
 
 ## Description
 
-This is a web application that interacts with a 3nd party service (<https://fakeapi.platzi.com>/<https://api.escuelajs.co>) and serves data
+This is a web application that interacts with a 3rd party service (<https://dummyjson.com>, see its [docs](https://dummyjson.com/docs)) and serves data
 
 We have to do some code refactoring and implement some new features
 
@@ -24,13 +24,19 @@ Right now only the **getAll** method supported for **products**
 
 We have to implement **getOne** and **create** methods also
 
+> **Note:** the upstream service only *simulates* writes. A successful create returns a success response (with a generated id) but nothing is stored, so do not expect to read the created product back. A success response is the requirement.
+
 **#2**
 
 Add implementation for **categories**
 
+> **Note:** the upstream service exposes categories as read-only. Implement the read operations it supports.
+
 **#3**
 
-3nd party service supports JWT auth. We have to implement and support it. Use the credentials provided to appsettings.json file.
+3rd party service supports JWT auth. We have to implement and support it. Use the credentials provided in the appsettings.json file (they belong to dummyjson's public test user, no need to register your own).
+
+> **Note:** the upstream product endpoints are public, so the token is not required to call them. To keep JWT relevant, also expose a **/me** endpoint in our API that returns the authenticated user's profile by calling the upstream `/auth/me` with the bearer token.
 
 **#4**
 
@@ -44,7 +50,7 @@ We must measure and log the performance of the integrations. Create a middleware
 * Add docker support.
 * Using CQRS pattern will be considered as a strong plus.
 * Add health check for the api and self.
-* The attached collections (postman/insomnia) will help you with the requests.
+* The attached collections (postman/insomnia) will help you with the requests. They include the upstream dummyjson requests and our own API's, including `/me`.
 * Feel Free to use any AI agent but describe which areas where created by it and why.
 * Add a README.md file with instructions to run the application and tests.
 * The application must be implemented in C# using .NET 10 and take advantage of its features.
