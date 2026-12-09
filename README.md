@@ -62,3 +62,4 @@ We must measure and log the performance of the integrations. Create a middleware
 * Do as much possible in the application to make it production-ready, including error handling, logging, and monitoring. in the 4-6hrs time Frame.
 * Suggest any improvements or new features that could be added to the application in the future.
 * Frequent commits and show of git usage will be appreciated
+* Create a **new public repository** for your solution and push your work there. Do **not** fork this repository or push a branch to it, so that other candidates' solutions stay hidden from each other.
